@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0756b5">
+  <meta name="description" content="StudyBuddy — a simple space to plan, focus and make progress with mathematics.">
+  <title>StudyBuddy | Your Mathematics Study Space</title>
+  <style>
+    :root {
+      --blue: #0756b5;
+      --blue-dark: #073b78;
+      --blue-soft: #eaf3ff;
+      --ink: #17243a;
+      --muted: #65748b;
+      --line: #e5ebf3;
+      --surface: #ffffff;
+      --bg: #f5f8fc;
+      --green: #16845b;
+      --shadow: 0 14px 38px rgba(24, 57, 100, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .shell { max-width: 1160px; width: calc(100% - 40px); margin: 0 auto; }
+    header { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.5px; font-size: 20px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: white; background: var(--blue); font-weight: 800; }
+    .brand small { display: block; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: 1px; }
+    .nav-right { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 13px; }
+    .nav-right a:hover { color: var(--blue); }
+    .button { border: 0; border-radius: 11px; padding: 12px 17px; background: var(--blue); color: white; font-weight: 700; cursor: pointer; box-shadow: 0 7px 16px rgba(7,86,181,.16); }
+    .button:hover { background: var(--blue-dark); }
+    .button.secondary { background: white; color: var(--blue); border: 1px solid #cfe0f5; box-shadow: none; }
+    .hero { padding: 58px 0 38px; background: radial-gradient(circle at 85% 12%, #dcecff 0, transparent 28%), linear-gradient(180deg,#fff 0%,#f5f8fc 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 42px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 30px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .35px; }
+    h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.06; letter-spacing: -2.2px; margin: 18px 0; max-width: 680px; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .hero-note { margin-top: 17px; color: #7c899a; font-size: 12px; }
+    .preview { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); transform: rotate(1deg); }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .preview-top strong { font-size: 14px; }
+    .today { color: var(--muted); font-size: 11px; }
+    .progress-card { background: #f4f8fe; border-radius: 15px; padding: 16px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .track { height: 8px; background: #dce7f5; border-radius: 20px; overflow: hidden; margin-top: 12px; }
+    .track span { display: block; width: 64%; height: 100%; background: var(--blue); border-radius: inherit; }
+    .sample-task { display: flex; gap: 12px; align-items: center; padding: 14px 2px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .sample-task:last-child { border: 0; }
+    .tick { width: 20px; height: 20px; border: 1.5px solid #b9c8da; border-radius: 7px; flex: 0 0 auto; }
+    .sample-task.done .tick { background: var(--green); border-color: var(--green); position: relative; }
+    .sample-task.done .tick:after { content: "✓"; color: white; position: absolute; left: 4px; top: 0; font-size: 13px; }
+    .sample-task.done .task-name { color: #8491a2; text-decoration: line-through; }
+    .section { padding: 42px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font-size: 25px; letter-spacing: -.7px; }
+    .section-heading p { color: var(--muted); margin: 7px 0 0; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 21px; box-shadow: 0 5px 18px rgba(25,55,90,.035); }
+    .card-icon { width: 42px; height: 42px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); border-radius: 13px; font-size: 20px; margin-bottom: 15px; }
+    .card h3 { font-size: 16px; margin: 0 0 8px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0; }
+    .workspace { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .panel h3 { margin: 0 0 5px; font-size: 17px; }
+    .sub { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+    .task-form { display: flex; gap: 9px; }
+    .task-form input, textarea { width: 100%; border: 1px solid #dce4ef; border-radius: 10px; padding: 11px 12px; outline: none; background: #fbfdff; color: var(--ink); }
+    .task-form input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(7,86,181,.09); }
+    .task-list { list-style: none; margin: 15px 0 0; padding: 0; }
+    .task-list li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .task-list li:last-child { border-bottom: 0; }
+    .task-list label { display: flex; gap: 10px; align-items: center; flex: 1; cursor: pointer; }
+    .task-list input { accent-color: var(--green); }
+    .task-list .checked { color: #8995a5; text-decoration: line-through; }
+    .remove { border: 0; background: transparent; color: #9aa6b5; cursor: pointer; font-size: 18px; padding: 2px 6px; }
+    .timer { text-align: center; padding: 10px 0 2px; }
+    .timer-display { font-size: 48px; font-weight: 800; letter-spacing: -2px; color: var(--blue-dark); font-variant-numeric: tabular-nums; margin: 8px 0 14px; }
+    .timer-controls { display: flex; justify-content: center; gap: 9px; }
+    .timer-hint { color: var(--muted); font-size: 11px; margin-top: 13px; }
+    .notes { margin-top: 16px; }
+    .notes textarea { min-height: 105px; resize: vertical; line-height: 1.5; }
+    .footer { border-top: 1px solid var(--line); background: white; padding: 25px 0; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .footer a { color: var(--blue); font-weight: 700; }
+    @media (max-width: 780px) {
+      .hero-grid, .workspace { grid-template-columns: 1fr; }
+      .preview { max-width: 520px; transform: none; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 42px; }
+      .nav-right a:not(.button) { display: none; }
+    }
+    @media (max-width: 460px) {
+      .shell { width: calc(100% - 28px); }
+      .nav { min-height: 65px; }
+      .nav-right { gap: 0; }
+      h1 { letter-spacing: -1.5px; }
+      .task-form { flex-direction: column; }
+      .section-heading { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="#" aria-label="StudyBuddy home">
+        <span class="brand-mark">SB</span>
+        <span>StudyBuddy<small>your study space</small></span>
+      </a>
+      <nav class="nav-right" aria-label="Main navigation">
+        <a href="#tools">Study tools</a>
+        <a href="#planner">My planner</a>
+        <a href="https://openedlabs.eduspace.work" target="_blank" rel="noopener">openEd Labs</a>
+        <a class="button" href="#planner">Start studying</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">✦ PLAN · FOCUS · PROGRESS</div>
+          <h1>A calmer way to <span>study smarter.</span></h1>
+          <p class="hero-copy">Welcome to StudyBuddy — your simple space to organise study goals, stay focused and build consistent learning habits, one session at a time.</p>
+          <div class="hero-actions">
+            <a class="button" href="#planner">Plan a study session</a>
+            <a class="button secondary" href="#tools">Explore study tools</a>
+          </div>
+          <div class="hero-note">A lightweight, browser-based study companion. No account required for these tools.</div>
+        </div>
+        <div class="preview" aria-label="Study progress preview">
+          <div class="preview-top"><strong>Your study snapshot</strong><span class="today" id="today"></span></div>
+          <div class="progress-card">
+            <div class="progress-head"><span>Today's sample progress</span><span>2 of 3</span></div>
+            <div class="track"><span></span></div>
+          </div>
+          <div class="sample-task done"><span class="tick"></span><span class="task-name">Review yesterday's notes</span></div>
+          <div class="sample-task done"><span class="tick"></span><span class="task-name">Practise 10 algebra questions</span></div>
+          <div class="sample-task"><span class="tick"></span><span class="task-name">Revise key formulas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="shell">
+        <div class="section-heading">
+          <div><h2>Your study toolkit</h2><p>Small tools to help you make each study session count.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-icon">☑</div><h3>Study planner</h3><p>Break your goals into manageable tasks and keep track of what you complete.</p></article>
+          <article class="card"><div class="card-icon">◷</div><h3>Focus timer</h3><p>Work in focused intervals, take a short break and return with a fresh mind.</p></article>
+          <article class="card"><div class="card-icon">✎</div><h3>Quick notes</h3><p>Keep important reminders, questions and ideas together during your session.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planner" style="padding-top:8px">
+      <div class="shell">
+        <div class="section-heading">
+          <div><h2>Set up your study session</h2><p>Choose one clear goal, then give it your attention.</p></div>
+        </div>
+        <div class="workspace">
+          <section class="panel">
+            <h3>Today's study plan</h3>
+            <p class="sub">Add a task and tick it off when it is complete.</p>
+            <form class="task-form" id="taskForm">
+              <input id="taskInput" type="text" maxlength="100" placeholder="e.g. Practise fractions for 20 minutes" aria-label="New study task" required>
+              <button class="button" type="submit">Add task</button>
+            </form>
+            <ul class="task-list" id="taskList" aria-live="polite">
+              <li><label><input type="checkbox"><span>Review class notes</span></label><button class="remove" aria-label="Remove task">×</button></li>
+              <li><label><input type="checkbox"><span>Complete practice questions</span></label><button class="remove" aria-label="Remove task">×</button></li>
+              <li><label><input type="checkbox"><span>Write down questions to revisit</span></label><button class="remove" aria-label="Remove task">×</button></li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <h3>Focus timer</h3>
+            <p class="sub">A 25-minute focus session, with a 5-minute break.</p>
+            <div class="timer">
+              <div class="timer-display" id="timerDisplay" role="timer" aria-live="off">25:00</div>
+              <div class="timer-controls">
+                <button class="button" id="startTimer" type="button">Start</button>
+                <button class="button secondary" id="resetTimer" type="button">Reset</button>
+              </div>
+              <div class="timer-hint" id="timerHint">Ready when you are. Keep one task in focus.</div>
+            </div>
+            <div class="notes">
+              <h3 style="font-size:14px;margin-bottom:8px">Quick notes</h3>
+              <textarea id="notes" placeholder="Write a formula, question or reminder for this session..." aria-label="Quick study notes"></textarea>
+              <div class="timer-hint">Notes stay in this page while it remains open; they are not uploaded.</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>© <span id="year"></span> StudyBuddy · A learning space by <a href="https://openedlabs.eduspace.work" target="_blank" rel="noopener">openEd Labs</a></span>
+      <span>Learn · Practise · Make progress</span>
+    </div>
+  </footer>
+
+  <script>
+    const today = new Date();
+    document.getElementById('today').textContent = today.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    document.getElementById('year').textContent = today.getFullYear();
+
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    function addTask(text) {
+      const li = document.createElement('li');
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      const span = document.createElement('span');
+      span.textContent = text;
+      checkbox.addEventListener('change', () => span.classList.toggle('checked', checkbox.checked));
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove';
+      remove.setAttribute('aria-label', 'Remove task');
+      remove.textContent = '×';
+      remove.addEventListener('click', () => li.remove());
+      label.append(checkbox, span);
+      li.append(label, remove);
+      taskList.append(li);
+    }
+
+    taskForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const value = taskInput.value.trim();
+      if (!value) return;
+      addTask(value);
+      taskInput.value = '';
+      taskInput.focus();
+    });
+
+    taskList.addEventListener('change', event => {
+      if (event.target.matches('input[type="checkbox"]')) {
+        event.target.nextElementSibling.classList.toggle('checked', event.target.checked);
+      }
+    });
+    taskList.addEventListener('click', event => {
+      if (event.target.matches('.remove')) event.target.closest('li').remove();
+    });
+
+    let remaining = 25 * 60;
+    let interval = null;
+    const display = document.getElementById('timerDisplay');
+    const startButton = document.getElementById('startTimer');
+    const hint = document.getElementById('timerHint');
+
+    function renderTimer() {
+      const minutes = Math.floor(remaining / 60).toString().padStart(2, '0');
+      const seconds = (remaining % 60).toString().padStart(2, '0');
+      display.textContent = `${minutes}:${seconds}`;
+    }
+    startButton.addEventListener('click', () => {
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+        startButton.textContent = 'Resume';
+        hint.textContent = 'Paused. Resume whenever you are ready.';
+        return;
+      }
+      if (remaining <= 0) remaining = 25 * 60;
+      startButton.textContent = 'Pause';
+      hint.textContent = 'Focus time — you are doing great.';
+      interval = setInterval(() => {
+        remaining -= 1;
+        renderTimer();
+        if (remaining <= 0) {
+          clearInterval(interval);
+          interval = null;
+          startButton.textContent = 'Start again';
+          hint.textContent = 'Session complete. Take a short break!';
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('StudyBuddy', { body: 'Your focus session is complete. Time for a short break!' });
+          }
+        }
+      }, 1000);
+    });
+    document.getElementById('resetTimer').addEventListener('click', () => {
+      if (interval) clearInterval(interval);
+      interval = null;
+      remaining = 25 * 60;
+      renderTimer();
+      startButton.textContent = 'Start';
+      hint.textContent = 'Timer reset. Ready when you are.';
+    });
+  </script>
+</body>
+</html>
+
